@@ -1,7 +1,8 @@
 //! 运行真实检测插件进程，验证只读规则、统一分组复用、定向执行及清理与取消
 
 use gateway_plugin_sdk::{
-    CallContext, ErrorCode, Frame, Handshake, Manifest, Message, PluginFault, Stage,
+    CallContext, ErrorCode, Frame, Handshake, Manifest, Message, PROTOCOL_VERSION, PluginFault,
+    Stage,
     call::{
         host::ModelEventBatch,
         model::{CanonicalEvent, ExecutionEvent, FinishReason, WireEvent, WirePayload},
@@ -11,6 +12,7 @@ use gateway_plugin_sdk::{
 use serde_json::{Value, json};
 use std::{
     collections::{HashMap, VecDeque},
+    env::var_os,
     process::Stdio,
     time::Duration,
 };
@@ -43,7 +45,9 @@ struct Host {
 }
 impl Host {
     async fn start(state: State) -> Self {
-        let mut child = Command::new(env!("CARGO_BIN_EXE_cpr-account-headers-test"))
+        let executable = var_os("CPR_PLUGIN_TEST_BINARY")
+            .unwrap_or_else(|| env!("CARGO_BIN_EXE_cpr-account-headers-test").into());
+        let mut child = Command::new(executable)
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
             .stderr(Stdio::inherit())
@@ -75,7 +79,7 @@ impl Host {
         host.send(
             Message::Hello {
                 handshake: Handshake {
-                    protocol_version: 7,
+                    protocol_version: PROTOCOL_VERSION,
                     artifact_sha256: "a".repeat(64),
                     plugin_id: manifest.plugin_id().unwrap(),
                     instance_id: "test-instance".into(),
@@ -91,7 +95,7 @@ impl Host {
         assert!(matches!(
             host.read().await.message,
             Message::Ready {
-                protocol_version: 7,
+                protocol_version: PROTOCOL_VERSION,
                 ..
             }
         ));

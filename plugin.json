@@ -3,11 +3,11 @@
   "publisher": "silentflower",
   "name": "account-headers-test",
   "displayName": "账号请求头检测",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "定向检测账号模型响应与真实请求头覆写，只读展示账号规则",
   "license": "Apache-2.0",
   "engines": {
-    "codex-proxy-rs": ">=3.43.0"
+    "codex-proxy-rs": ">=3.70.0, <4.0.0"
   },
   "main": "bin/cpr-account-headers-test",
   "runtime": "trustedProcess",

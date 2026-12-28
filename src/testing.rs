@@ -126,7 +126,7 @@ impl Tests {
             .map_err(|_| {
                 PluginFault::new(
                     ErrorCode::InvalidInput,
-                    "请将账号请求头插件更新到 v0.2.1 或以上版本",
+                    "读取诊断状态失败，请检查账号请求头插件 v0.2.3 或以上版本的运行状态",
                 )
             })?;
         if status["version"] != 1 {

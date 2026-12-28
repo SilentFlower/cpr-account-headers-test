@@ -72,6 +72,6 @@ impl Primary {
 fn unavailable() -> PluginFault {
     PluginFault::new(
         ErrorCode::InvalidInput,
-        "请安装并启用账号请求头插件 v0.2.1 或以上版本",
+        "请安装并启用账号请求头插件 v0.2.3 或以上版本",
     )
 }
