@@ -2,7 +2,7 @@
 
 只读查看账号请求头规则，通过宿主定向模型接口验证所选账号的真实出站覆写
 
-**宿主升级**　CPR 3.69.0 请使用 [v0.1.1](https://github.com/SilentFlower/cpr-account-headers-test/releases/tag/v0.1.1)。升级至 CPR 3.70.0 后，在原实例切换至 v0.1.2，确认插件运行正常再恢复流量。先将「账号请求头」升级至 v0.2.3 并启用，再核对检测设置中的 Key 和分组
+**宿主升级**　CPR 3.69.0 请使用 [v0.1.1](https://github.com/SilentFlower/cpr-account-headers-test/releases/tag/v0.1.1)。升级至 CPR 3.70.0 后，在原实例切换至 v0.1.3，确认插件运行正常再恢复流量。先将「账号请求头」升级至 v0.2.4 并启用，再核对检测设置中的 Key 和分组
 
 ## 使用
 
@@ -56,7 +56,7 @@
 
 面向 CPR `>=3.70.0, <4.0.0`，原请求头插件 `>=0.2.3`；使用清单 v2、RPC v9 与 `management v2`。SDK 固定到 `e110812fe1b6726459ce709ec11e7cb4f59c9643`，UI 固定为 `@codex-proxy/ui 0.8.0`
 
-需要 Rust `1.99.1`、Node.js `>=24`、pnpm `12.6.0` 与对应宿主 SDK 的 `cpr-plugin`
+需要 Rust `1.99.1`、Node.js `26.13.0`、pnpm `12.30.1` 与对应宿主 SDK 的 `cpr-plugin`
 
 ```bash
 cargo fmt --all -- --check
